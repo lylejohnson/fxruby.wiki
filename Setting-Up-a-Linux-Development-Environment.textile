@@ -20,6 +20,12 @@ Perhaps this goes without saying, but if you want to be able to check out the FX
 
 bc. sudo aptitude install git-core
 
+h2. Install Rake, Hoe and rake-compiler
+
+The FXRuby Rakefile depends on tasks from "Hoe":http://seattlerb.rubyforge.org/hoe/ and "rake-compiler":http://rake-compiler.rubyforge.org/, so you need to install those gems:
+
+bc. sudo gem install hoe rake-compiler
+
 h2. Check out the Code
 
 If you think you'll want to make changes to the FXRuby code, and possibly submit patches back to the project, you'll want to fork the project and then check out your forked version. Otherwise, you can just do a regular @git clone@ of the FXRuby repository. In either case, refer to the "GitHub guides":http://github.com/guides/home for information about these things are done.
