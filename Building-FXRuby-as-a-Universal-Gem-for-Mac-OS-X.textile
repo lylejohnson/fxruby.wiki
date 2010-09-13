@@ -1,10 +1,14 @@
 This is a page that describes how I build the "universal" binary gem for FXRuby on Mac OS X (Snow Leopard). It's a little tricker, in terms of compiler and linker flags, than a plain jane installation, and so this is mainly of interest to packagers.
 
-h2. Install FOX Dependencies
+h1. Install FOX Dependencies
 
 FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
 
-h3. Download, Build and Install LibJPEG
+h2. Install LibPNG
+
+Lucky for us, Snow Leopard includes libpng (in the @/usr/X11/lib@ directory) and so we don't need to worry about building that.
+
+h2. Install LibJPEG
 
 You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7.
 
@@ -13,6 +17,8 @@ cd jpeg-7
 CFLAGS="-arch i386 -arch x86_64" LDFLAGS="-arch i386 -arch x86_64" ./configure --disable-dependency-tracking --disable-shared
 make
 sudo make install
+
+The complicated settings for @CFLAGS@ and @LDFLAGS@ (which you'll come to recognize), as well as the @--disable-dependency-tracking@ switch for the @configure@ script, ensure that we can simultaneously build both 32-bit and 64-bit versions. For more information, see "this article":http://developer.apple.com/mac/library/technotes/tn2005/tn2137.html at the Apple Developer Connection site.
 
 h3. Download, Build and Install LibTIFF
 
