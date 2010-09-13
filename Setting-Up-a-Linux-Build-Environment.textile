@@ -42,8 +42,8 @@ h2. Install FXScintilla
 
 This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. As was the case with FOX, I recommend "downloading the source code":http://www.nongnu.org/fxscintilla/#downloads and building this one from source instead of installing the out-of-date package that Ubuntu provides.
 
-bc. tar xzf fxscintilla-2.1.0.tar.gz
-cd fxscintilla-2.1.0
+bc. tar xzf fxscintilla-1.78.0.tar.gz
+cd fxscintilla-1.78.0
 ./configure
 make
 sudo make install
