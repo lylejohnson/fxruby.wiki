@@ -19,3 +19,9 @@ h2. Install FXScintilla
 This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed.
 
 bc. sudo aptitude install libfxscintilla-dev
+
+h2. Install G++
+
+To my surprise, the C++ compiler wasn't included in the stock Ubuntu distribution (only the C compiler). You're going to need to install that too:
+
+bc. sudo aptitude install g++
