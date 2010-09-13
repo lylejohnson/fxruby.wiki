@@ -20,7 +20,7 @@ Perhaps this goes without saying, but if you want to be able to check out the FX
 
 bc. sudo port install git-core
 
-If you aren't using MacPorts, you'll need to find Git somewhere else.
+If you aren't using MacPorts, please see "this guide":http://help.github.com/mac-git-installation/ at GitHub for some other options.
 
 h2. Install Rake, Hoe and rake-compiler
 
