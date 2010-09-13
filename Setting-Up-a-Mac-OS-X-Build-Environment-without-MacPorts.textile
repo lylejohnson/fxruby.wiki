@@ -48,6 +48,7 @@ You can download the latest source code tarball for FOX from the "FOX home page"
 
 bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
+export CPPFLAGS="-I/usr/X11/include"
 export LDFLAGS="-L/usr/X11/lib"
 ./configure --with-x --with-opengl --enable-cups --disable-shared --enable-release
 make
