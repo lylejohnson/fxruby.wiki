@@ -20,4 +20,12 @@ Perhaps this goes without saying, but if you want to be able to check out the FX
 
 h2. Check out the Code
 
-If you think you'll want to make changes to the FXRuby code, and possibly submit patches back to the project, you'll want to fork the project and then check out your forked version. Otherwise, you can just do a regular @git clone@ of the FXRuby repository. In either case, refer to the "GitHub guides":http://github.com/guides/home for information about these things are done.
+If you think you'll want to make changes to the FXRuby code, and possibly submit patches back to the project, you'll want to fork the project and then check out your forked version. Otherwise, you can just do a regular @git clone@ of the FXRuby repository:
+
+bc. git clone git://github.com/lylejohnson/fxruby.git
+
+and then check out the 1.6 branch:
+
+bc. git checkout 1.6
+
+In either case, refer to the "GitHub guides":http://github.com/guides/home for more information about these things are done.
