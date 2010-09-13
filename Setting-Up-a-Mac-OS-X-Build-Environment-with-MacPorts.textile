@@ -11,3 +11,5 @@ Download the appropriate installer package from the "MacPorts downloads page":ht
 h2. Install the FXRuby port
 
 By installing the @rb-fxruby@ port, you will automatically install FOX, FXScintilla, Ruby, and a host of other dependencies required for the build environment. This will take awhile to complete!
+
+bc. sudo port install rb-fxruby
