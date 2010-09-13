@@ -38,7 +38,7 @@ You can download the latest source code tarball for libtiff from the "LibTIFF ho
 
 bc. tar xzf tiff-3.8.2.tar.gz
 cd tiff-3.8.2
-./configure
+./configure --disable-shared
 make
 make install
 
