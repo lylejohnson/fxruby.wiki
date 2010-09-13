@@ -1,4 +1,7 @@
-If you'd like to be able to build FXRuby from source on Mac OS X, you're going to need to set up a build environment.
+If you'd like to be able to build FXRuby from source on Mac OS X, you're going to need to set up a build environment. There are two likely options here:
+
+ * [[Setting Up a Mac OS X Build Environment (with MacPorts)]], and
+ * [[Setting Up a Mac OS X Build Environment (without MacPorts)]]
 
 h2. Install Xcode Developer Tools
 
