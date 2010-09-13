@@ -62,6 +62,10 @@ CPPFLAGS="-I$HOME/src/mingw/fox-1.6.36/include" LDFLAGS="-L$HOME/src/mingw/fox-1
 make
 make install
 
-Now, build FXRuby:
+Finally, build FXRuby:
 
-bc. rake cross compile CXX=/usr/bin/i586-mingw32msvc-g++
+bc. rake cross compile RUBY_CC_VERSION=1.8.6:1.9.1 CXX=/usr/bin/i586-mingw32msvc-g++
+
+and build the native gem:
+
+bc. rake cross native gem RUBY_CC_VERSION=1.8.6:1.9.1 CXX=/usr/bin/i586-mingw32msvc-g++
