@@ -16,7 +16,7 @@ bc. sudo aptitude install zlib1g-dev libpng12-dev libjpeg62-dev libtiff4-dev
 
 Then, you want to install the various X11 and OpenGL dependency development packages:
 
-bc. sudo aptitude install libx11-dev libglu1-xorg-dev libxcursor-dev libxext-dev libxrandr-dev
+bc. sudo aptitude install libx11-dev libglu1-xorg-dev libxcursor-dev libxext-dev libxrandr-dev libxft2-dev
 
 h2. Install G++
 
