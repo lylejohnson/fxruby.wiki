@@ -1,0 +1,15 @@
+The instructions on this page tell you what you need to do to be able to build FXRuby from source code on Mac OS X, with the help of "MacPorts":http://www.macports.org/.
+
+h2. Install Xcode Developer Tools
+
+In order to compile anything, and before you can install MacPorts itself, you'll need to first install Apple's Xcode Developer Tools. These are included in the operating system installation DVDs (as an extra), or you can download them for free from Apple's "Developer Center":http://developer.apple.com/mac/.
+
+h2. Install MacPorts
+
+Download the appropriate installer package from the "MacPorts downloads page":http://www.macports.org/install.php and get it up and running.
+
+h2. Install the FOX and FXScintilla ports
+
+These ports should be fairly up to date.
+
+bc. sudo port install fox fxscintilla
