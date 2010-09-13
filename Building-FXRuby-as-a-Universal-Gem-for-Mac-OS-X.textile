@@ -61,6 +61,8 @@ collect2: ld returned 1 exit status
 
 To work around this, what I do is just build FOX as a shared library (without the @--disable-shared@ switch), install it, and then go back and remove the *.dylib files from the @/usr/local/lib@ directory later (before building FXRuby). I'll call that step out later in this write-up.
 
+Another point of interest is that due to the way FOX's @configure@ script deals with the optional Xft support (for anti-aliased fonts), we can't use the @--with-xft@ switch for @configure@ but instead must pass the required compiler and linker flags in through the @CFLAGS@, @CXXFLAGS@ and @LDFLAGS@ variables.
+
 h1. Install FXScintilla
 
 The latest version of FXScintilla (as of this writing) is version 2.1.0, but I had trouble compiling it from source, so I've dropped back to version 1.71 for now. Download the source code from the FXScintilla "web site":http://www.nongnu.org/fxscintilla/#downloads and then build and install it from source.
