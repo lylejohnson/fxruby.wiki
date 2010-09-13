@@ -12,15 +12,15 @@ h3. Download, Build and Install ZLib
 
 You can download the latest source code tarball for zlib from the "zlib home page":http://www.zlib.net/. As of this writing, the latest version is version 1.2.3.
 
-<pre><code language="bash">tar xzf libz-1.2.3.tar.gz
+bc. tar xzf libz-1.2.3.tar.gz
 cd libz-1.2.3
 ./configure
 make
-make install</code></pre>
+make install
 
 h3. Download, Build and Install LibPNG
 
-You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the configure command.
+You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
 
 bc. tar xzf libpng-1.2.39.tar.gz
 cd libpng-1.2.39
@@ -30,30 +30,30 @@ make install
 
 h3. Download, Build and Install LibJPEG
 
-You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7.
+You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7. As was the case for libpng, libjpeg needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
 
-<pre><code language="bash">tar xzf jpegsrc.v7.tar.gz
+bc. tar xzf jpegsrc.v7.tar.gz
 cd jpeg-7
 CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
 make
-make install</code></pre>
+make install
 
 h3. Download, Build and Install LibTIFF
 
-You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2.
+You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2. This one's just the standard @configure@, @make@, @make install@ procedure.
 
-<pre><code language="bash">tar xzf tiff-3.8.2.tar.gz
+bc. tar xzf tiff-3.8.2.tar.gz
 cd tiff-3.8.2
 ./configure
 make
-make install</code></pre>
+make install
 
 h2. Download, Build and Install FOX
 
-You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby.
+You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby. Be sure to specify the custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line so that it knows where to find the various dependencies.
 
-<pre><code language="bash">tar xzf fox-1.6.36.tar.gz
+bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
-./configure
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
 make
-make install</code></pre>
+make install
