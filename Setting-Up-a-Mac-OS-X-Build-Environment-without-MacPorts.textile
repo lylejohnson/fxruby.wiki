@@ -18,7 +18,7 @@ A version of the PNG library is included with Mac OS X (in the /usr/X11/lib dire
 
 bc. tar xzf libpng-1.2.40.tar.gz
 cd libpng-1.2.40
-./configure --disable-shared
+./configure
 make
 make install
 
@@ -28,7 +28,7 @@ You can download the latest source code tarball for libjpeg from the "Independen
 
 bc. tar xzf jpegsrc.v7.tar.gz
 cd jpeg-7
-./configure --disable-shared
+./configure
 make
 make install
 
@@ -38,7 +38,7 @@ You can download the latest source code tarball for libtiff from the "LibTIFF ho
 
 bc. tar xzf tiff-3.8.2.tar.gz
 cd tiff-3.8.2
-./configure --disable-shared
+./configure
 make
 make install
 
@@ -50,7 +50,7 @@ bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
 export CPPFLAGS="-I/usr/X11/include"
 export LDFLAGS="-L/usr/X11/lib"
-./configure --with-x --with-opengl --enable-cups --disable-shared --enable-release
+./configure --with-x --with-opengl --enable-cups --enable-release
 make
 make install
 
@@ -62,7 +62,7 @@ This step is optional, but if you want to be able to use the FXScintilla widget 
 
 bc. tar xzf fxscintilla-1.71.tar.gz
 cd fxscintilla-1.71
-./configure --disable-shared
+./configure
 make
 sudo make install
 
