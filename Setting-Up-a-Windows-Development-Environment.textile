@@ -24,9 +24,7 @@ You can download the latest source code tarball for libpng from the "PNG home pa
 
 <pre><code language="bash">tar xzf libpng-1.2.39.tar.gz
 cd libpng-1.2.39
-export CPPFLAGS="-I/usr/local/include"
-export LDFLAGS="-L/usr/local/lib"
-./configure
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
 make
 make install</code></pre>
 
@@ -59,8 +57,6 @@ h2. Download, Build and Install FOX
 You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby.
 
 <pre><code language="bash">tar xzf fox-1.6.36.tar.gz
-export CPPFLAGS="-I/usr/local/include"
-export LDFLAGS="-L/usr/local/lib"
 cd fox-1.6.36
 ./configure
 make
