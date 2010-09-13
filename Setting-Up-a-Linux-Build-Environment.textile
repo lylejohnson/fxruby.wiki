@@ -2,9 +2,9 @@ If you'd like to be able to build FXRuby from source on Linux, you're going to n
 
 h2. Install Ruby
 
-So, you're going to need a Ruby installation, and it's not included in the stock Ubuntu distribution.To keep things simple, however, you can just install the *ruby* and *ruby1.8-dev* packages for Ubuntu by typing
+So, you're going to need a Ruby installation, and it's not included in the stock Ubuntu distribution.To keep things simple, however, you can just install the *ruby-full* package for Ubuntu by typing
 
-bc. sudo aptitude install ruby ruby1.8-dev
+bc. sudo aptitude install ruby-full
 
 If you want or need to build Ruby from its source code, please see the "Ruby downloads page":http://www.ruby-lang.org/en/downloads/. 
 
