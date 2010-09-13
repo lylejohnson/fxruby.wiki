@@ -12,12 +12,6 @@ h2. Install FOX Dependencies
 
 FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
 
-If you're using MacPorts, you should be able to install these libraries using MacPorts, e.g.
-
-bc. sudo port install libpng jpeg tiff
-
-If you're not using MacPorts, you'll need to download the source code for each of these and build and install them yourself, as described in the following sections.
-
 h3. Download, Build and Install LibPNG
 
 You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39.
@@ -54,11 +48,11 @@ You can download the latest source code tarball for FOX from the "FOX home page"
 
 bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
-./configure
+env LDFLAGS="-L/usr/X11/lib" ./configure --with-x --with-opengl --enable-cups --enable-release
 make
 make install
 
-If you run into trouble building FOX, please consult the "installation instructions":http://www.fox-toolkit.org/install.html at the FOX web site, and follow up on the FOX mailing list if necessary.
+Note that for some reason, I have to explicitly add @@/usr/X11/lib@@ to the @@LDFLAGS@@ (otherwise the build fails at link time). If you run into trouble building FOX, please consult the "installation instructions":http://www.fox-toolkit.org/install.html at the FOX web site, and follow up on the FOX mailing list if necessary.
 
 h2. Install FXScintilla
 
