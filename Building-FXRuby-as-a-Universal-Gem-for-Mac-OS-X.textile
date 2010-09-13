@@ -1,1 +1,51 @@
-Write me.
+This is a page that describes how I build the "universal" binary gem for FXRuby on Mac OS X (Snow Leopard).
+
+h2. Install FOX Dependencies
+
+FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
+
+h3. Download, Build and Install LibJPEG
+
+You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7.
+
+bc. tar xzf jpegsrc.v7.tar.gz
+cd jpeg-7
+CFLAGS="-arch i386 -arch x86_64" LDFLAGS="-arch i386 -arch x86_64" ./configure --disable-dependency-tracking --disable-shared
+make
+sudo make install
+
+h3. Download, Build and Install LibTIFF
+
+You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2.
+
+bc. tar xzf tiff-3.8.2.tar.gz
+cd tiff-3.8.2
+CFLAGS="-arch i386 -arch x86_64" LDFLAGS="-arch i386 -arch x86_64" ./configure --disable-dependency-tracking --disable-shared
+make
+sudo make install
+
+h2. Download, Build and Install FOX
+
+You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby.
+
+bc. tar xzf fox-1.6.36.tar.gz
+cd fox-1.6.36
+env CFLAGS="-I/usr/X11/include" CXXFLAGS="-arch i386 -arch x86_64 -I/usr/X11/include" LDFLAGS="-arch i386 -arch x86_64 -L/usr/X11/lib" ./configure --with-x --with-opengl --enable-cups --disable-dependency-tracking --disable-shared --enable-release
+make
+sudo make install
+
+h2. Install FXScintilla
+
+The latest version of FXScintilla (as of this writing) is version 2.1.0, but I had trouble compiling it from source, so I've dropped back to version 1.71 for now. Download the source code from the FXScintilla "web site":http://www.nongnu.org/fxscintilla/#downloads and then build and install it from source.
+
+bc. tar xzf fxscintilla-1.71.tar.gz
+cd fxscintilla-1.71
+env CXXFLAGS="-arch i386 -arch x86_64" LDFLAGS="-arch i386 -arch x86_64" FOX_CFLAGS="-DFOX_1_6=1 -I/usr/local/include/fox-1.6" FOX_LIBS="-L/usr/local/lib" ./configure --disable-dependency-tracking --disable-shared
+make
+sudo make install
+
+h2. Build and Install FXRuby
+
+At this point should be able to install FXRuby from the source gem, by typing
+
+bc. sudo gem install fxruby
