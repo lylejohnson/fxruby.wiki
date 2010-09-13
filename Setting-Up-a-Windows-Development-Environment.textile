@@ -44,8 +44,6 @@ You can download the latest source code tarball for libtiff from the "LibTIFF ho
 
 <pre><code language="bash">tar xzf tiff-3.8.2.tar.gz
 cd tiff-3.8.2
-export CPPFLAGS="-I/usr/local/include"
-export LDFLAGS="-L/usr/local/lib"
 ./configure
 make
 make install</code></pre>
