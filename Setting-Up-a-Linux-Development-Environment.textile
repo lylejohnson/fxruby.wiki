@@ -22,9 +22,9 @@ bc. sudo aptitude install git-core
 
 h2. Install Rake, Hoe and rake-compiler
 
-The FXRuby Rakefile depends on tasks from "Hoe":http://seattlerb.rubyforge.org/hoe/ and "rake-compiler":http://rake-compiler.rubyforge.org/, so you need to install those gems:
+Many of the tasks related to FXRuby development are encoded in its Rakefile, and that Rakefile depends on tasks from "Hoe":http://seattlerb.rubyforge.org/hoe/ and "rake-compiler":http://rake-compiler.rubyforge.org/, so you need to install those gems:
 
-bc. sudo gem install hoe rake-compiler
+bc. sudo gem install rake hoe rake-compiler
 
 h2. Check out the Code
 
