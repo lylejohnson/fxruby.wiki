@@ -1,4 +1,4 @@
-This is a page that describes how I build the "universal" binary gem for FXRuby on Mac OS X (Snow Leopard).
+This is a page that describes how I build the "universal" binary gem for FXRuby on Mac OS X (Snow Leopard). It's a little tricker, in terms of compiler and linker flags, than a plain jane installation, and so this is mainly of interest to packagers.
 
 h2. Install FOX Dependencies
 
