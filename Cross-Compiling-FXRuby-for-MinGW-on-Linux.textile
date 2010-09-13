@@ -4,22 +4,29 @@ Start by installing the cross-compilation tools:
 
 bc. sudo apt-get install mingw32
 
-Next, download and install zlib:
+Next, download and compile zlib:
 
 bc. tar xzf zlib-1.0.4.tar.gz
 cd zlib-1.0.4
 make CC=/usr/bin/i586-mingw32msvc-cc
-# get an error when it tries to build libz.a, ignore
-rm libz.a
-/usr/bin/i586-mingw32-msvc-ar rc libz.a *.o
-make install prefix=$HOME/mingw
 
-Next, download and install bzip2:
+At this point, I get an error when it tries to build the @libz.a@ library. Type these commands to build it by hand:
+
+bc. rm libz.a
+/usr/bin/i586-mingw32-msvc-ar rc libz.a *.o
+
+And then install it:
+
+bc. make install prefix=$HOME/mingw
+
+Next, download and unpack bzip2:
 
 bc. tar xzf bzip2-1.0.5.tar.gz
 cd bzip2-1.0.5
-# modify bzip2.c to avoid compile error on executable (optional)
-make CC=/usr/bin/i586-mingw32msvc-cc AR=/usr/bin/i586-mingw32msvc-ar RANLIB=/usr/bin/i586-mingw32msvc-ranlib
+
+I had to first modify a line in @bzip2.c@ to get it to compile. Then type:
+
+bc. make CC=/usr/bin/i586-mingw32msvc-cc AR=/usr/bin/i586-mingw32msvc-ar RANLIB=/usr/bin/i586-mingw32msvc-ranlib
 make install PREFIX=$HOME/mingw
 
 Next, download and install libpng:
@@ -52,7 +59,8 @@ bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
 CFLAGS="-I$HOME/mingw/include" CXXFLAGS="-I$HOME/mingw/include" LDFLAGS="-L$HOME/mingw/lib" ./configure --prefix=$HOME/mingw --disable-shared --host=i586-mingw32msvc
 make
-# build stops near the end when it tries to run reswrap
+
+The build for FOX will break near the end, when it tries to run @reswrap@. Since the library has already built by this point, instead of trying to work through this, I just move on to FXScintilla without actually "installing" FOX.
 
 Next, download and install FXScintilla:
 
@@ -61,6 +69,8 @@ cd fxscintilla-1.71
 CPPFLAGS="-I$HOME/src/mingw/fox-1.6.36/include" LDFLAGS="-L$HOME/src/mingw/fox-1.6.36/src/.libs" ./configure --prefix=$HOME/mingw --disable-shared --host=i586-mingw32msvc
 make
 make install
+
+Note that I had to set @CPPFLAGS@ and @LDFLAGS@ to tell it where to find FOX.
 
 Finally, build FXRuby:
 
