@@ -5,9 +5,13 @@ h2. Building FXRuby
 If you want to build FXRuby from source code, refer to the instructions on one of the following pages:
 
  * [[Setting Up a Windows Build Environment]]
+ * [[Setting Up a Linux Build Environment]]
+ * [[Setting Up a Mac OS X Build Environment]]
 
 h2. Hacking FXRuby
 
 If you're interested in actually making modifications to FXRuby, and not just building it, you'll want to set up the complete development environment. Follow the instructions on one of the following pages:
 
  * [[Setting Up a Windows Development Environment]]
+ * [[Setting Up a Linux Development Environment]]
+ * [[Setting Up a Mac OS X Development Environment]]
