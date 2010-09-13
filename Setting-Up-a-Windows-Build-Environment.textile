@@ -67,3 +67,9 @@ cd fxscintilla-1.71
 CPPFLAGS="-I/usr/local/include/fox-1.6" LDFLAGS="-L/usr/local/lib" ./configure
 make
 make install
+
+h2. Build FXRuby
+
+At this point, you should be able to build FXRuby from the source gem, by typing:
+
+bc. gem install fxruby -- --with-fox-include=/usr/local/include/fox-1.6 --with-fox-lib=/usr/local/lib --with-fxscintilla-include=/usr/local/include/fxscintilla --with-fxscintilla-lib=/usr/local/lib
