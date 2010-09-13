@@ -1,42 +1,28 @@
-If you'd like to be able to build FXRuby from source on Windows, you're going to need to set up a build environment. This page describes how to set up an FXRuby build environment based on the developer kit from the "RubyInstaller":http://www.rubyinstaller.org/ project.
+If you'd like to be able to build FXRuby from source on Linux, you're going to need to set up a build environment. This page describes how to set up an FXRuby build environment under Ubuntu Linux 9.04. If you're working with a different Linux distribution, some of the instructions will obviously be different.
 
-h2. Download and Install the RubyInstaller DevKit
+h2. Install Ruby
 
-Start by downloading and installing one of the "preview" releases of the new Ruby one-click installer that's based on MinGW. I used the "ruby-1.8.6-p383":http://rubyforge.org/frs/download.php/62267/ruby-1.8.6-p383-i386-mingw32.7z release, but the process described here should work with any of their MinGW-based releases. Next, you'll want to download and install their development kit. This process is described in detail on their "Wiki":http://wiki.github.com/oneclick/rubyinstaller/development-kit and so I won't rehash it here.
+So, you're going to need a Ruby installation, and it's not included in the stock Ubuntu distribution.To keep things simple, however, you can just install the *ruby1.8-dev* package for Ubuntu by typing
 
-h2. Download, Build and Install FOX Dependencies
+bc. sudo aptitude install ruby1.8-dev
 
-FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
+If you want or need to build Ruby from its source code, please see the "Ruby downloads page":http://www.ruby-lang.org/en/downloads/. 
 
-h3. Download, Build and Install ZLib
+h2. Install FOX Dependencies
 
-You can download the latest source code tarball for zlib from the "zlib home page":http://www.zlib.net/. As of this writing, the latest version is version 1.2.3.
+FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to install some libraries that FOX depends on for image file manipulation.
 
-bc. tar xzf libz-1.2.3.tar.gz
-cd libz-1.2.3
-./configure
-make
-make install
+h3. Install ZLib
 
-h3. Download, Build and Install LibPNG
+bc. sudo aptitude install zlib-dev
 
-You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
+h3. Install LibPNG
 
-bc. tar xzf libpng-1.2.39.tar.gz
-cd libpng-1.2.39
-CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
-make
-make install
+bc. sudo aptitude install libpng-dev
 
-h3. Download, Build and Install LibJPEG
+h3. Install LibJPEG
 
-You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7. As was the case for libpng, libjpeg needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
-
-bc. tar xzf jpegsrc.v7.tar.gz
-cd jpeg-7
-CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
-make
-make install
+bc. sudo aptitude install libjpeg-dev
 
 h3. Download, Build and Install LibTIFF
 
