@@ -14,11 +14,11 @@ FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But
 
 h3. Download, Build and Install LibPNG
 
-You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.40.
+A version of the PNG library is included with Mac OS X (in the /usr/X11/lib directory) and you can use that if you like. If you want to use a more recent version, however, you can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.40.
 
 bc. tar xzf libpng-1.2.40.tar.gz
 cd libpng-1.2.40
-./configure
+./configure --disable-shared
 make
 make install
 
@@ -28,7 +28,7 @@ You can download the latest source code tarball for libjpeg from the "Independen
 
 bc. tar xzf jpegsrc.v7.tar.gz
 cd jpeg-7
-./configure
+./configure --disable-shared
 make
 make install
 
@@ -38,7 +38,7 @@ You can download the latest source code tarball for libtiff from the "LibTIFF ho
 
 bc. tar xzf tiff-3.8.2.tar.gz
 cd tiff-3.8.2
-./configure
+./configure --disable-shared
 make
 make install
 
@@ -49,7 +49,7 @@ You can download the latest source code tarball for FOX from the "FOX home page"
 bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
 export LDFLAGS="-L/usr/X11/lib"
-./configure --with-x --with-opengl --enable-cups --enable-release
+./configure --with-x --with-opengl --enable-cups --disable-shared --enable-release
 make
 make install
 
@@ -61,7 +61,7 @@ This step is optional, but if you want to be able to use the FXScintilla widget 
 
 bc. tar xzf fxscintilla-1.71.tar.gz
 cd fxscintilla-1.71
-./configure
+./configure --disable-shared
 make
 sudo make install
 
