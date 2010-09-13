@@ -68,3 +68,5 @@ cd fxscintilla-1.78.0
 FOX_CFLAGS="-I/usr/local/include" FOX_LIBS="-L/usr/local/lib" CPPFLAGS="-DFOX_1_6=1" ./configure --disable-shared
 make
 make install
+
+If you're curious about the long command line for the @configure@ command, these are the hoops that I had to go through with version 1.78.0 to get it to configure and build properly. The @FOX_CFLAGS@ and @FOX_LIBS@ settings are to ensure that @configure@ does its thing since the *pkg-config* tool isn't present. The @CPPFLAGS@ setting is to override the default assumption that we're building against FOX 1.7 sources.
