@@ -8,6 +8,10 @@ h2. Install Ruby
 
 So, you're going to need a Ruby installation. You have a number of choices here. You can use the Ruby that comes pre-installed with Mac OS X, you can install Ruby via MacPorts, or you can build and install Ruby from source code.
 
+To install Ruby via MacPorts, well, you're going to want to first "install MacPorts":http://www.macports.org/. Once you've done that, you can install Ruby by typing
+
+bc. sudo port install ruby
+
 If you're like most Ruby hackers and want to build and install Ruby from source, please see the "Ruby downloads page":http://www.ruby-lang.org/en/downloads/ for information on how to do that. 
 
 h2. Install FOX Dependencies
