@@ -38,9 +38,26 @@ You can download the latest source code tarball for FOX from the "FOX home page"
 
 bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
-env CFLAGS="-I/usr/X11/include" CXXFLAGS="-arch i386 -arch x86_64 -I/usr/X11/include" LDFLAGS="-arch i386 -arch x86_64 -L/usr/X11/lib" ./configure --with-x --with-opengl --enable-cups --disable-dependency-tracking --disable-shared --enable-release
+env CFLAGS="-I/usr/X11/include" CXXFLAGS="-arch i386 -arch x86_64 -I/usr/X11/include" LDFLAGS="-arch i386 -arch x86_64 -L/usr/X11/lib" ./configure --with-x --with-opengl --enable-cups --disable-dependency-tracking --enable-release
 make
 sudo make install
+
+The FOX build is a little tricky in that if you configure the build with the @--disable-shared@ switch, you'll get errors at link time like:
+
+bc. Undefined symbols for architecture i386:
+  "_MPDeleteSemaphore", referenced from:
+      FX::FXSemaphore::~FXSemaphore()in libFOX-1.6.a(FXThread.o)
+      FX::FXSemaphore::~FXSemaphore()in libFOX-1.6.a(FXThread.o)
+  "_MPWaitOnSemaphore", referenced from:
+      FX::FXSemaphore::trywait()     in libFOX-1.6.a(FXThread.o)
+      FX::FXSemaphore::wait()     in libFOX-1.6.a(FXThread.o)
+  "_MPCreateSemaphore", referenced from:
+      FX::FXSemaphore::FXSemaphore(int)in libFOX-1.6.a(FXThread.o)
+      FX::FXSemaphore::FXSemaphore(int)in libFOX-1.6.a(FXThread.o)
+  "_MPSignalSemaphore", referenced from:
+      FX::FXSemaphore::post()     in libFOX-1.6.a(FXThread.o)
+ld: symbol(s) not found for architecture i386
+collect2: ld returned 1 exit status
 
 h1. Install FXScintilla
 
