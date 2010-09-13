@@ -71,8 +71,6 @@ env CXXFLAGS="-arch i386 -arch x86_64" LDFLAGS="-arch i386 -arch x86_64" FOX_CFL
 make
 sudo make install
 
-h1. Build and Install FXRuby
+h1. Build the FXRuby Gem
 
-At this point should be able to install FXRuby from the source gem, by typing
-
-bc. sudo gem install fxruby
+At this point you should be good to go. You can check out the code, build it using the *rake compile* task, and then build the gem with the *rake native gem* task.
