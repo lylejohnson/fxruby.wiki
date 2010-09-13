@@ -18,6 +18,12 @@ h2. Download and Install msysGit
 
 Perhaps this goes without saying, but if you want to be able to check out the FXRuby code, you're going to need to have Git installed. For GitHub's take on this, be sure to see "their guide":http://github.com/guides/using-git-and-github-for-the-windows-for-newbies on using Git and GitHub on Windows. You can download it from the "msysGit project page":http://code.google.com/p/msysgit/. Follow the "instructions":http://code.google.com/p/msysgit/wiki/InstallMSysGit there to get things working on your development machine.
 
+h2. Install Rake, Hoe and rake-compiler
+
+Many of the tasks related to FXRuby development are encoded in its Rakefile, and that Rakefile depends on tasks from "Hoe":http://seattlerb.rubyforge.org/hoe/ and "rake-compiler":http://rake-compiler.rubyforge.org/, so you need to install those gems:
+
+bc. sudo gem install rake hoe rake-compiler
+
 h2. Check out the Code
 
 If you think you'll want to make changes to the FXRuby code, and possibly submit patches back to the project, you'll want to fork the project and then check out your forked version. Otherwise, you can just do a regular @git clone@ of the FXRuby repository. In either case, refer to the "GitHub guides":http://github.com/guides/home for information about these things are done.
