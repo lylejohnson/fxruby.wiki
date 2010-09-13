@@ -52,7 +52,7 @@ env LDFLAGS="-L/usr/X11/lib" ./configure --with-x --with-opengl --enable-cups --
 make
 make install
 
-Note that for some reason, I have to explicitly add @@/usr/X11/lib@@ to the @@LDFLAGS@@ (otherwise the build fails at link time). If you run into trouble building FOX, please consult the "installation instructions":http://www.fox-toolkit.org/install.html at the FOX web site, and follow up on the FOX mailing list if necessary.
+Note that for some reason, I have to explicitly add @/usr/X11/lib@ to the @LDFLAGS@ (otherwise the build fails at link time). If you run into trouble building FOX, please consult the "installation instructions":http://www.fox-toolkit.org/install.html at the FOX web site, and follow up on the FOX mailing list if necessary.
 
 h2. Install FXScintilla
 
