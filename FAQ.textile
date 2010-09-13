@@ -1,0 +1,13 @@
+h1. Installation Problems
+
+I've installed FXRuby but when I try to run any of the example programs I get a @LoadError@ like this:
+
+bc. $ ruby hello.rb
+hello.rb:3:in `require': no such file to load -- fox16 (LoadError)
+        from hello.rb:3
+
+Assuming the gem installation process didn't report any errors, a likely explanation for this is that your RubyGems environment isn't set up properly; this is discussed in section 3.4 of the "RubyGems User Guide":http://docs.rubygems.org/read/chapter/3#page70. For a quick test, try adding the @-rubygems@ argument to the command line, e.g.
+
+bc. $ ruby -rubygems hello.rb
+
+to see if that fixes it.
