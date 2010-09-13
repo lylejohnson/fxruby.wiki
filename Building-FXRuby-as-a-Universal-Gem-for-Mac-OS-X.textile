@@ -59,7 +59,7 @@ bc. Undefined symbols for architecture i386:
 ld: symbol(s) not found for architecture i386
 collect2: ld returned 1 exit status
 
-So what I do is build FOX as a shared library (without the @--disable-shared@ switch), install it, and then go back and remove the *.dylib files from the @/usr/local/lib@ directory after the fact (and before I build FXRuby). This seems to work, but I'd like to find a better workaround.
+So what I do is build FOX as a shared library (without the @--disable-shared@ switch), install it, and then go back and remove the *.dylib files from the @/usr/local/lib@ directory later (before building FXRuby). I'll call that step out later in this write-up.
 
 h1. Install FXScintilla
 
@@ -70,6 +70,12 @@ cd fxscintilla-1.71
 env CXXFLAGS="-arch i386 -arch x86_64" LDFLAGS="-arch i386 -arch x86_64" FOX_CFLAGS="-DFOX_1_6=1 -I/usr/local/include/fox-1.6" FOX_LIBS="-L/usr/local/lib" ./configure --disable-dependency-tracking --disable-shared
 make
 sudo make install
+
+h1. Remove the FOX shared libraries
+
+As mentioned previously, trying to build FOX only as a static library fails (for me) and so at this point in the process I go back and move those *.dylib files out of the way so that my FXRuby build doesn't link against them.
+
+bc. sudo rm -f /usr/local/libFOX*.dylib
 
 h1. Build the FXRuby Gem
 
