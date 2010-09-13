@@ -47,3 +47,9 @@ cd fxscintilla-1.78.0
 ./configure
 make
 sudo make install
+
+h2. Install FXRuby
+
+Finally, you should be able to install FXRuby from the source gem.
+
+bc. sudo gem install fxruby
