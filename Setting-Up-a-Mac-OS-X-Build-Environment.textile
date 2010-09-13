@@ -1,69 +1,37 @@
-If you'd like to be able to build FXRuby from source on Windows, you're going to need to set up a build environment. This page describes how to set up an FXRuby build environment based on the developer kit from the "RubyInstaller":http://www.rubyinstaller.org/ project.
+If you'd like to be able to build FXRuby from source on Mac OS X, you're going to need to set up a build environment.
 
-h2. Download and Install the RubyInstaller DevKit
+h2. Install Xcode Developer Tools
 
-Start by downloading and installing one of the "preview" releases of the new Ruby one-click installer that's based on MinGW. I used the "ruby-1.8.6-p383":http://rubyforge.org/frs/download.php/62267/ruby-1.8.6-p383-i386-mingw32.7z release, but the process described here should work with any of their MinGW-based releases. Next, you'll want to download and install their development kit. This process is described in detail on their "Wiki":http://wiki.github.com/oneclick/rubyinstaller/development-kit and so I won't rehash it here.
+In order to compile anything, you'll need to first install Apple's Xcode Developer Tools. These are included in the operating system installation DVDs (as an extra), or you can download them for free from Apple's "Developer Center":http://developer.apple.com/mac/.
 
-h2. Download, Build and Install FOX Dependencies
+h2. Install Ruby
 
-FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
+So, you're going to need a Ruby installation. You have a number of choices here. You can use the Ruby that comes pre-installed with Mac OS X, you can install Ruby via MacPorts, or you can build and install Ruby from source code.
 
-h3. Download, Build and Install ZLib
+If you're like most Ruby hackers and want to build and install Ruby from source, please see the "Ruby downloads page":http://www.ruby-lang.org/en/downloads/ for information on how to do that. 
 
-You can download the latest source code tarball for zlib from the "zlib home page":http://www.zlib.net/. As of this writing, the latest version is version 1.2.3.
+h2. Install FOX Dependencies
 
-bc. tar xzf libz-1.2.3.tar.gz
-cd libz-1.2.3
-./configure
-make
-make install
-
-h3. Download, Build and Install LibPNG
-
-You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
-
-bc. tar xzf libpng-1.2.39.tar.gz
-cd libpng-1.2.39
-CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
-make
-make install
-
-h3. Download, Build and Install LibJPEG
-
-You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7. As was the case for libpng, libjpeg needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
-
-bc. tar xzf jpegsrc.v7.tar.gz
-cd jpeg-7
-CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
-make
-make install
-
-h3. Download, Build and Install LibTIFF
-
-You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2. This one's just the standard @configure@, @make@, @make install@ procedure.
-
-bc. tar xzf tiff-3.8.2.tar.gz
-cd tiff-3.8.2
-./configure
-make
-make install
+To build FOX from source, you're going to need a lot of dependencies that Mac OS X doesn't install by default.
 
 h2. Download, Build and Install FOX
 
-You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby. Be sure to specify the custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line so that it knows where to find the various dependencies.
+You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby.
 
 bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
-CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
-make
-make install
-
-h2. Download, Build and Install FXScintilla
-
-This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. I'm currently using "version 1.71":http://download.savannah.gnu.org/releases-noredirect/fxscintilla/fxscintilla-1.71.tar.gz, but there are more recent releases that may work just fine. Download the source code tarball and then build it using the standard mechanism.
-
-bc. tar xzf fxscintilla-1.71.tar.gz
-cd fxscintilla-1.71
 ./configure
 make
 make install
+
+If you run into trouble building FOX, please consult the "installation instructions":http://www.fox-toolkit.org/install.html at the FOX web site, and follow up on the FOX mailing list if necessary.
+
+h2. Install FXScintilla
+
+This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. Download the source code from the FXScintilla "web site":http://www.nongnu.org/fxscintilla/#downloads and then build and install it from source.
+
+bc. tar xzf fxscintilla-2.1.0.tar.gz
+cd fxscintilla-2.1.0
+./configure
+make
+sudo make install
