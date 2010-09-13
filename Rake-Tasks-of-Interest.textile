@@ -1,12 +1,20 @@
 The Rakefile for FXRuby incorporates extensions from "Hoe":http://seattlerb.rubyforge.org/hoe/ and "rake-compiler":http://rake-compiler.rubyforge.org/ and so you'll need to install those gems to be able to use the Rakefile.
 
+h2. What rake-compiler gives you
+
 The rake-compiler extension provides the *compile* task:
 
 bc. rake compile
 
 This one just compiles the extension, with the object files (the "*.o" files) dropped under a local @tmp@ directory and the resulting shared library dropped under your local @lib@ directory.
 
+The rake-compiler extension also augments the standard gem-packaging task to provide for building binary (or what Luis Lavena calls "native") gems, by typing
+
+bc. rake native gem
+
 rake-compiler also provides some tasks for cross-compiling, but I haven't yet looked into those and am not currently using them.
+
+h2. Custom tasks
 
 Finally, the Rakefile has some custom tasks related to generating the SWIG wrapper code and so forth:
 
