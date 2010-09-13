@@ -59,6 +59,8 @@ bc. Undefined symbols for architecture i386:
 ld: symbol(s) not found for architecture i386
 collect2: ld returned 1 exit status
 
+So what I do is build FOX as a shared library (without the @--disable-shared@ switch), install it, and then go back and remove the *.dylib files from the @/usr/local/lib@ directory after the fact (and before I build FXRuby). This seems to work, but I'd like to find a better workaround.
+
 h1. Install FXScintilla
 
 The latest version of FXScintilla (as of this writing) is version 2.1.0, but I had trouble compiling it from source, so I've dropped back to version 1.71 for now. Download the source code from the FXScintilla "web site":http://www.nongnu.org/fxscintilla/#downloads and then build and install it from source.
