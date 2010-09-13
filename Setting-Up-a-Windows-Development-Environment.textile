@@ -34,9 +34,7 @@ You can download the latest source code tarball for libjpeg from the "Independen
 
 <pre><code language="bash">tar xzf jpegsrc.v7.tar.gz
 cd jpeg-7
-export CPPFLAGS="-I/usr/local/include"
-export LDFLAGS="-L/usr/local/lib"
-./configure
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
 make
 make install</code></pre>
 
