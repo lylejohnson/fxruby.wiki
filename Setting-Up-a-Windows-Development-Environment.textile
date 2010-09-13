@@ -20,13 +20,13 @@ make install</code></pre>
 
 h3. Download, Build and Install LibPNG
 
-You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39.
+You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the configure command.
 
-<pre><code language="bash">tar xzf libpng-1.2.39.tar.gz
+bc. tar xzf libpng-1.2.39.tar.gz
 cd libpng-1.2.39
 CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
 make
-make install</code></pre>
+make install
 
 h3. Download, Build and Install LibJPEG
 
