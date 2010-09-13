@@ -10,13 +10,25 @@ If you want or need to build Ruby from its source code, please see the "Ruby dow
 
 h2. Install FOX Dependencies
 
+To build FOX from source, you're going to need a lot of dependencies that Ubuntu doesn't install by default. First, you want to install the various image library development packages:
+
 bc. sudo aptitude install zlib1g-dev libpng12-dev libjpeg62-dev libtiff4-dev
 
-h2. Install FOX and its dependencies
+Then, you want to install the various X11 and OpenGL dependency development packages:
 
-FXRuby is based on the FOX toolkit, and so we're going to need to install FOX. Luckily, there's a package for that too:
+bc. sudo aptitude install libx11-dev libglu1-xorg-dev libxcursor-dev libxext-dev libxrandr-dev
 
-bc. sudo aptitude install libfox-1.6-dev
+h2. Download, Build and Install FOX
+
+Ubuntu does include a pre-built FOX package, but it's based on FOX 1.6.25 (a fairly old release). I recommend that you download the latest FOX source code and build it from scratch.
+
+You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby. Be sure to specify the custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line so that it knows where to find the various dependencies.
+
+bc. tar xzf fox-1.6.36.tar.gz
+cd fox-1.6.36
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
+make
+make install
 
 h2. Install FXScintilla
 
