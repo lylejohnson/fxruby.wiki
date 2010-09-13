@@ -8,8 +8,6 @@ h2. Install MacPorts
 
 Download the appropriate installer package from the "MacPorts downloads page":http://www.macports.org/install.php and get it up and running.
 
-h2. Install the FOX and FXScintilla ports
+h2. Install the FXRuby port
 
-These ports should be fairly up to date.
-
-bc. sudo port install fox fxscintilla
+By installing the @rb-fxruby@ port, you will automatically install FOX, FXScintilla, Ruby, and a host of other dependencies required for the build environment. This will take awhile to complete!
