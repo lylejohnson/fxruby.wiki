@@ -4,6 +4,16 @@ h2. Download and Install the RubyInstaller DevKit
 
 Start by downloading and installing one of the "preview" releases of the new Ruby one-click installer that's based on MinGW. I used the "ruby-1.8.6-p383":http://rubyforge.org/frs/download.php/62267/ruby-1.8.6-p383-i386-mingw32.7z release, but the process described here should work with any of their MinGW-based releases. Next, you'll want to download and install their development kit. This process is described in detail on their "Wiki":http://wiki.github.com/oneclick/rubyinstaller/development-kit and so I won't rehash it here.
 
+h2. Download, Build and Install SWIG
+
+We use a very, very old version of "SWIG":http://www.swig.org/ to generate the wrapper code for FXRuby. Actually, this is only true for the "master" branch of FXRuby, but that's the one that you'll probably be dealing with. You can download the source tarball for SWIG version 1.3.22 from the "SWIG downloads page":http://sourceforge.net/projects/swig/files/swig/swig-1.3.22/swig-1.3.22.tar.gz/download and then build and install it.
+
+bc. tar xzf swig-1.3.22.tar.gz
+cd SWIG-1.3.22
+./configure
+make
+make install
+
 h2. Download, Build and Install FOX Dependencies
 
 FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
