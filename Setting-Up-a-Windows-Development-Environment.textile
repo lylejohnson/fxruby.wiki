@@ -6,6 +6,22 @@ Start by downloading and installing one of the "preview" releases of the new Rub
 
 h2. Download, Build and Install FOX Dependencies
 
+FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
+
+h3. Download, Build and Install ZLib
+
+Write me.
+
+h3. Download, Build and Install LibPNG
+
+Write me.
+
+h3. Download, Build and Install LibJPEG
+
+Write me.
+
+h3. Download, Build and Install LibTIFF
+
 Write me.
 
 h2. Download, Build and Install FOX
