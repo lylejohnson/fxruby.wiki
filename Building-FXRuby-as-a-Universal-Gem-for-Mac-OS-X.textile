@@ -36,13 +36,11 @@ h1. Download, Build and Install FOX
 
 You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby.
 
+Start as usual by unpacking the tarball and changing to the build directory:
 bc. tar xzf fox-1.6.36.tar.gz
 cd fox-1.6.36
-env CFLAGS="-I/usr/X11/include" CXXFLAGS="-arch i386 -arch x86_64 -I/usr/X11/include" LDFLAGS="-arch i386 -arch x86_64 -L/usr/X11/lib" ./configure --with-x --with-opengl --enable-cups --disable-dependency-tracking --enable-release
-make
-sudo make install
 
-To build with Xft support (for anti-aliased fonts), you need to edit the @configure@ script as follows:
+Now, before running the @configure@ script, we need to (ugh) hand-edit it to tell it what compiler and linker flags to use for Xft support:
 
 bc. $ diff configure.orig configure
 22515,22516c22515,22516
@@ -52,9 +50,13 @@ bc. $ diff configure.orig configure
 > XFTCFLAGS="-I/usr/X11/include -I/usr/X11/include/freetype2"
 > XFTLIBS="-L/usr/X11/lib -lXft -lfontconfig -lfreetype"
 
-and then add the @--with-xft@ switch to the @configure@ command line.
+Now you can configure the build, using this ridiculously long command line:
 
-The FOX build is a little tricky in that if you configure the build with the @--disable-shared@ switch, you'll get errors at link time like:
+bc. env CFLAGS="-I/usr/X11/include" CXXFLAGS="-arch i386 -arch x86_64 -I/usr/X11/include" LDFLAGS="-arch i386 -arch x86_64 -L/usr/X11/lib" ./configure --with-x --with-xft --with-opengl --enable-cups --disable-dependency-tracking --enable-release
+
+and wrap it up with the standard @make@ and @make install@ commands.
+
+You may have noticed that we don't pass the @--disable-shared@ switch to the @configure@ script. If you configure the build with the @--disable-shared@ switch, you'll get errors at link time like this:
 
 bc. Undefined symbols for architecture i386:
   "_MPDeleteSemaphore", referenced from:
@@ -71,7 +73,7 @@ bc. Undefined symbols for architecture i386:
 ld: symbol(s) not found for architecture i386
 collect2: ld returned 1 exit status
 
-So what I do is build FOX as a shared library (without the @--disable-shared@ switch), install it, and then go back and remove the *.dylib files from the @/usr/local/lib@ directory later (before building FXRuby). I'll call that step out later in this write-up.
+To work around this, what I do is just build FOX as a shared library (without the @--disable-shared@ switch), install it, and then go back and remove the *.dylib files from the @/usr/local/lib@ directory later (before building FXRuby). I'll call that step out later in this write-up.
 
 h1. Install FXScintilla
 
