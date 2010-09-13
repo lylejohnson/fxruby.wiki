@@ -40,11 +40,11 @@ make install
 
 h3. Download, Build and Install LibTIFF
 
-You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2. This one's just the standard @configure@, @make@, @make install@ procedure.
+You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2. As was the case for the other image libraries, libtiff needs to know how to find zlib and jpeg (both of which were installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
 
 bc. tar xzf tiff-3.8.2.tar.gz
 cd tiff-3.8.2
-./configure --disable-shared
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --disable-shared
 make
 make install
 
