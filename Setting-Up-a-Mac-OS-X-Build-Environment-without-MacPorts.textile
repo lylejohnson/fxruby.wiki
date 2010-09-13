@@ -1,0 +1,77 @@
+If you'd like to be able to build FXRuby from source on Mac OS X, you're going to need to set up a build environment.
+
+h2. Install Xcode Developer Tools
+
+In order to compile anything, you'll need to first install Apple's Xcode Developer Tools. These are included in the operating system installation DVDs (as an extra), or you can download them for free from Apple's "Developer Center":http://developer.apple.com/mac/.
+
+h2. Install Ruby
+
+So, you're going to need a Ruby installation. You have a number of choices here. You can use the Ruby that comes pre-installed with Mac OS X, you can install Ruby via MacPorts, or you can build and install Ruby from source code.
+
+To install Ruby via MacPorts, well, you're going to want to first "install MacPorts":http://www.macports.org/. Once you've done that, you can install Ruby by typing
+
+bc. sudo port install ruby
+
+If you're like most Ruby hackers and want to build and install Ruby from source, please see the "Ruby downloads page":http://www.ruby-lang.org/en/downloads/ for information on how to do that. 
+
+h2. Install FOX Dependencies
+
+FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
+
+If you're using MacPorts, you should be able to install these libraries using MacPorts, e.g.
+
+bc. sudo port install libpng jpeg tiff
+
+If you're not using MacPorts, you'll need to download the source code for each of these and build and install them yourself, as described in the following sections.
+
+h3. Download, Build and Install LibPNG
+
+You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39.
+
+bc. tar xzf libpng-1.2.39.tar.gz
+cd libpng-1.2.39
+./configure
+make
+make install
+
+h3. Download, Build and Install LibJPEG
+
+You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7.
+
+bc. tar xzf jpegsrc.v7.tar.gz
+cd jpeg-7
+./configure
+make
+make install
+
+h3. Download, Build and Install LibTIFF
+
+You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2.
+
+bc. tar xzf tiff-3.8.2.tar.gz
+cd tiff-3.8.2
+./configure
+make
+make install
+
+h2. Download, Build and Install FOX
+
+You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby.
+
+bc. tar xzf fox-1.6.36.tar.gz
+cd fox-1.6.36
+./configure
+make
+make install
+
+If you run into trouble building FOX, please consult the "installation instructions":http://www.fox-toolkit.org/install.html at the FOX web site, and follow up on the FOX mailing list if necessary.
+
+h2. Install FXScintilla
+
+This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. Download the source code from the FXScintilla "web site":http://www.nongnu.org/fxscintilla/#downloads and then build and install it from source.
+
+bc. tar xzf fxscintilla-2.1.0.tar.gz
+cd fxscintilla-2.1.0
+./configure
+make
+sudo make install
