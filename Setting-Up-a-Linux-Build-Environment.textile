@@ -8,6 +8,10 @@ bc. sudo aptitude install ruby-full
 
 If you want or need to build Ruby from its source code, please see the "Ruby downloads page":http://www.ruby-lang.org/en/downloads/. 
 
+h2. Install FOX Dependencies
+
+bc. sudo aptitude install zlib1g-dev libpng12-dev libjpeg62-dev libtiff4-dev
+
 h2. Install FOX and its dependencies
 
 FXRuby is based on the FOX toolkit, and so we're going to need to install FOX. Luckily, there's a package for that too:
