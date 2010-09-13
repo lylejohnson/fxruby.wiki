@@ -2,9 +2,11 @@ The Rakefile for FXRuby incorporates extensions from "Hoe":http://seattlerb.ruby
 
 The rake-compiler extension provides the *compile* task:
 
-<pre><code>rake compile</code></pre>
+bc. rake compile
 
-rake-compler also provides some tasks for cross-compiling, but I haven't yet looked into those and am not currently using them.
+This one just compiles the extension, with the object files (the "*.o" files) dropped under a local @tmp@ directory and the resulting shared library dropped under your local @lib@ directory.
+
+rake-compiler also provides some tasks for cross-compiling, but I haven't yet looked into those and am not currently using them.
 
 Finally, the Rakefile has some custom tasks related to generating the SWIG wrapper code and so forth:
 
