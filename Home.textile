@@ -2,7 +2,7 @@ There's obviously not too much to see here (on this Wiki) yet. Please feel free 
 
 h2. Building FXRuby
 
-If you want to build FXRuby from source code, refer to the instructions on one of the following pages:
+If you need to build FXRuby from source code, because there are no precompiled binaries for your platform and/or Ruby version, refer to the instructions on one of the following pages:
 
  * [[Setting Up a Windows Build Environment]]
  * [[Setting Up a Linux Build Environment]]
