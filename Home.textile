@@ -10,8 +10,12 @@ If you want to build FXRuby from source code, refer to the instructions on one o
 
 h2. Hacking FXRuby
 
-If you're interested in actually making modifications to FXRuby, and not just building it, you'll want to set up the complete development environment. Follow the instructions on one of the following pages:
+If you're interested in actually making modifications to FXRuby, and not just building it, you'll want to set up the complete development environment (including the SWIG wrapper code generator). Follow the instructions on one of the following pages:
 
  * [[Setting Up a Windows Development Environment]]
  * [[Setting Up a Linux Development Environment]]
  * [[Setting Up a Mac OS X Development Environment]]
+
+Once your development environment is set up, you may want to refer to the following pages for more information about FXRuby development:
+
+ * [[Rake Tasks of Interest]]
