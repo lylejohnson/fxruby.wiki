@@ -14,11 +14,11 @@ FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But
 
 h3. Download, Build and Install LibPNG
 
-You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39.
+You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.40.
 
-bc. tar xzf libpng-1.2.39.tar.gz
-cd libpng-1.2.39
-./configure
+bc. tar xzf libpng-1.2.40.tar.gz
+cd libpng-1.2.40
+./configure --disable-shared
 make
 make install
 
