@@ -28,7 +28,7 @@ You can download the latest source code tarball for libjpeg from the "Independen
 
 bc. tar xzf jpegsrc.v7.tar.gz
 cd jpeg-7
-./configure
+./configure --disable-shared
 make
 make install
 
