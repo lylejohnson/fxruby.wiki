@@ -12,7 +12,7 @@ h2. Install FOX Dependencies
 
 To build FOX from source, you're going to need a lot of dependencies that Ubuntu doesn't install by default. First, you want to install the various image library development packages (for PNG, JPEG and TIFF image support):
 
-bc. sudo aptitude install zlib1g-dev libpng12-dev libjpeg62-dev libtiff4-dev
+bc. sudo aptitude install zlib1g-dev libbz2-dev libpng12-dev libjpeg62-dev libtiff4-dev
 
 Then, you want to install the various X11 and OpenGL dependency development packages:
 
