@@ -1,8 +1,8 @@
-If you would like to be able to build FXRuby from source on Windows, and perhaps even contribute patches back to the project, you're going to need to set up a development environment. This page describes how to set up an FXRuby development environment based on the developer kit from the "RubyInstaller":http://www.rubyinstaller.org/ project.
+If you would like to be able to build FXRuby from source on Mac OS X, and perhaps even contribute patches back to the project, you're going to need to set up a development environment.
 
 h2. Set Up the Build Environment
 
-For starters, you need to follow the instructions on the [[Setting Up a Windows Build Environment]] page. So go do that, then come back here when you're done.
+For starters, you need to follow the instructions on the [[Setting Up a Mac OS X Build Environment]] page. So go do that, then come back here when you're done.
 
 h2. Download, Build and Install SWIG
 
