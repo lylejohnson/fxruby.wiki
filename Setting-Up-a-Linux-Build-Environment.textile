@@ -8,48 +8,14 @@ bc. sudo aptitude install ruby ruby1.8-dev
 
 If you want or need to build Ruby from its source code, please see the "Ruby downloads page":http://www.ruby-lang.org/en/downloads/. 
 
-h2. Install FOX Dependencies
+h2. Install FOX and its dependencies
 
-FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to install some libraries that FOX depends on for image file manipulation.
+FXRuby is based on the FOX toolkit, and so we're going to need to install FOX. Luckily, there's a package for that too:
 
-h3. Install ZLib
+bc. sudo aptitude install libfox-1.6-dev
 
-bc. sudo aptitude install zlib-dev
+h2. Install FXScintilla
 
-h3. Install LibPNG
+This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed.
 
-bc. sudo aptitude install libpng-dev
-
-h3. Install LibJPEG
-
-bc. sudo aptitude install libjpeg-dev
-
-h3. Download, Build and Install LibTIFF
-
-You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2. This one's just the standard @configure@, @make@, @make install@ procedure.
-
-bc. tar xzf tiff-3.8.2.tar.gz
-cd tiff-3.8.2
-./configure
-make
-make install
-
-h2. Download, Build and Install FOX
-
-You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby. Be sure to specify the custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line so that it knows where to find the various dependencies.
-
-bc. tar xzf fox-1.6.36.tar.gz
-cd fox-1.6.36
-CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
-make
-make install
-
-h2. Download, Build and Install FXScintilla
-
-This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. I'm currently using "version 1.71":http://download.savannah.gnu.org/releases-noredirect/fxscintilla/fxscintilla-1.71.tar.gz, but there are more recent releases that may work just fine. Download the source code tarball and then build it using the standard mechanism.
-
-bc. tar xzf fxscintilla-1.71.tar.gz
-cd fxscintilla-1.71
-./configure
-make
-make install
+bc. sudo aptitude install libfxscintilla-dev
