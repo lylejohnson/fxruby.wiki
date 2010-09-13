@@ -1,1 +1,13 @@
 If you would like to be able to build FXRuby from source on Windows, and perhaps even contribute patches back to the project, you're going to need to set up a development environment. This page describes how to set up an FXRuby development environment based on the developer kit from the "RubyInstaller":http://www.rubyinstaller.org/ project.
+
+h2. Download and Install the RubyInstaller DevKit
+
+Start by downloading and installing one of the "preview" releases of the new Ruby one-click installer that's based on MinGW. I used the "ruby-1.8.6-p383":http://rubyforge.org/frs/download.php/62267/ruby-1.8.6-p383-i386-mingw32.7z release, but the process described here should work with any of their MinGW-based releases. Next, you'll want to download and install their development kit. This process is described in detail on their "Wiki":http://wiki.github.com/oneclick/rubyinstaller/development-kit and so I won't rehash it here.
+
+h2. Download, Build and Install FOX Dependencies
+
+Write me.
+
+h2. Download, Build and Install FOX
+
+Write me.
