@@ -65,6 +65,6 @@ This step is optional, but if you want to be able to use the FXScintilla widget 
 bc. tar xzf fxscintilla-1.78.0.tar.gz
 cd fxscintilla-1.78.0
 ./configure --disable-shared
-FOX_CFLAGS="-I/usr/local/include -DFOX_1_6=1" FOX_LIBS="-L/usr/local/lib" ./configure --disable-shared
+FOX_CFLAGS="-I/usr/local/include" FOX_LIBS="-L/usr/local/lib" CPPFLAGS="-DFOX_1_6=1" ./configure --disable-shared
 make
 make install
