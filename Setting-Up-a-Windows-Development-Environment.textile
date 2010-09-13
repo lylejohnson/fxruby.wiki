@@ -68,6 +68,16 @@ CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
 make
 make install
 
+h2. Download, Build and Install FXScintilla
+
+This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. I'm currently using "version 1.71":http://download.savannah.gnu.org/releases-noredirect/fxscintilla/fxscintilla-1.71.tar.gz, but there are more recent releases that may work just fine. Download the source code tarball and then build it using the standard mechanism.
+
+bc. tar xzf fxscintilla-1.71.tar.gz
+cd fxscintilla-1.71
+./configure
+make
+make install
+
 h2. Download and Install msysGit
 
 Perhaps this goes without saying, but if you want to be able to check out the FXRuby code, you're going to need to have Git installed. For GitHub's take on this, be sure to see "their guide":http://github.com/guides/using-git-and-github-for-the-windows-for-newbies on using Git and GitHub on Windows. You can download it from the "msysGit project page":http://code.google.com/p/msysgit/. Follow the "instructions":http://code.google.com/p/msysgit/wiki/InstallMSysGit there to get things working on your development machine.
