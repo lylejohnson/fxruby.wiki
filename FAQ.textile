@@ -10,4 +10,4 @@ Assuming the gem installation process didn't report any errors, a likely explana
 
 bc. $ ruby -rubygems hello.rb
 
-to see if that fixes it. If it does, you might want to modify your environment settings (as described in the RubyGems User Guide) to set the @RUBYOPT@ environment variable to "-rubygems". (Note that this step should no longer be necessary for Ruby 1.9, where RubyGems is better integrated.)
+to see if that fixes it. If it does, you might want to modify your environment settings to set the @RUBYOPT@ environment variable to "-rubygems". (Note that this step should no longer be necessary for Ruby 1.9, where RubyGems is better integrated.)
