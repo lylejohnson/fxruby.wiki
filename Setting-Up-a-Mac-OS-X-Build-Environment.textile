@@ -12,7 +12,47 @@ If you're like most Ruby hackers and want to build and install Ruby from source,
 
 h2. Install FOX Dependencies
 
-To build FOX from source, you're going to need a lot of dependencies that Mac OS X doesn't install by default.
+FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But before we can do that, we need to download, build and install some libraries that FOX depends on for image file manipulation.
+
+h3. Download, Build and Install ZLib
+
+You can download the latest source code tarball for zlib from the "zlib home page":http://www.zlib.net/. As of this writing, the latest version is version 1.2.3.
+
+bc. tar xzf libz-1.2.3.tar.gz
+cd libz-1.2.3
+./configure
+make
+make install
+
+h3. Download, Build and Install LibPNG
+
+You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.39. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
+
+bc. tar xzf libpng-1.2.39.tar.gz
+cd libpng-1.2.39
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
+make
+make install
+
+h3. Download, Build and Install LibJPEG
+
+You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7. As was the case for libpng, libjpeg needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
+
+bc. tar xzf jpegsrc.v7.tar.gz
+cd jpeg-7
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure
+make
+make install
+
+h3. Download, Build and Install LibTIFF
+
+You can download the latest source code tarball for libtiff from the "LibTIFF home page":http://www.libtiff.org/. As of this writing, the latest version is version 3.8.2. This one's just the standard @configure@, @make@, @make install@ procedure.
+
+bc. tar xzf tiff-3.8.2.tar.gz
+cd tiff-3.8.2
+./configure
+make
+make install
 
 h2. Download, Build and Install FOX
 
