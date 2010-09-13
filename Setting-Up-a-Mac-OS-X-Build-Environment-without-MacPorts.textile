@@ -18,7 +18,7 @@ You can download the latest source code tarball for libpng from the "PNG home pa
 
 bc. tar xzf libpng-1.2.40.tar.gz
 cd libpng-1.2.40
-./configure --disable-shared
+./configure
 make
 make install
 
@@ -28,7 +28,7 @@ You can download the latest source code tarball for libjpeg from the "Independen
 
 bc. tar xzf jpegsrc.v7.tar.gz
 cd jpeg-7
-./configure --disable-shared
+./configure
 make
 make install
 
@@ -38,7 +38,7 @@ You can download the latest source code tarball for libtiff from the "LibTIFF ho
 
 bc. tar xzf tiff-3.8.2.tar.gz
 cd tiff-3.8.2
-./configure --disable-shared
+./configure
 make
 make install
 
