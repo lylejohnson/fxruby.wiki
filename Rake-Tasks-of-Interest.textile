@@ -12,7 +12,7 @@ The rake-compiler extension also augments the standard gem-packaging task to pro
 
 bc. rake native gem
 
-rake-compiler also provides some tasks for cross-compiling, but I haven't yet looked into those and am not currently using them.
+FXRuby also provides tasks for cross-compiling, see [[Cross Compiling FXRuby for MinGW on Linux]]
 
 h2. Custom tasks
 
