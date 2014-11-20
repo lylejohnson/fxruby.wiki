@@ -10,30 +10,30 @@ FXRuby is based on the FOX toolkit, and so we're going to need to build FOX. But
 
 h3. Download, Build and Install ZLib
 
-You can download the latest source code tarball for zlib from the "zlib home page":http://www.zlib.net/. As of this writing, the latest version is version 1.2.3.
+You can download the latest source code tarball for zlib from the "zlib home page":http://www.zlib.net/. As of this writing, the latest version is version 1.2.8.
 
-bc. tar xzf libz-1.2.3.tar.gz
-cd libz-1.2.3
+bc. tar xzf zlib-1.2.8.tar.gz
+cd zlib-1.2.8
 ./configure
 make
 make install
 
 h3. Download, Build and Install LibPNG
 
-You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.2.40. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
+You can download the latest source code tarball for libpng from the "PNG home page":http://www.libpng.org/. As of this writing, the latest version is version 1.6.14. Note that libpng needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
 
-bc. tar xzf libpng-1.2.40.tar.gz
-cd libpng-1.2.40
+bc. tar xzf libpng-1.6.14.tar.gz
+cd libpng-1.6.14
 CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --disable-shared
 make
 make install
 
 h3. Download, Build and Install LibJPEG
 
-You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version is version 7. As was the case for libpng, libjpeg needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
+You can download the latest source code tarball for libjpeg from the "Independent JPEG Group":http://www.ijg.org/. As of this writing, the latest version that compiles correctly on Windows is version 8d. As was the case for libpng, libjpeg needs to know how to find zlib (which we just installed into @/usr/local@), so you want to pass in custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line.
 
-bc. tar xzf jpegsrc.v7.tar.gz
-cd jpeg-7
+bc. tar xzf jpegsrc.v8d.tar.gz
+cd jpeg-8d
 CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --disable-shared
 make
 make install
@@ -50,20 +50,20 @@ make install
 
 h2. Download, Build and Install FOX
 
-You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.36. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby. Be sure to specify the custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line so that it knows where to find the various dependencies.
+You can download the latest source code tarball for FOX from the "FOX home page":http://www.fox-toolkit.org/. As of this writing, the latest *stable* version is version 1.6.50. Note that the latest developer version is 1.7.20 (or so), but that version is incompatible with FXRuby. Be sure to specify the custom settings for @CPPFLAGS@ and @LDFLAGS@ on the @configure@ command line so that it knows where to find the various dependencies.
 
-bc. tar xzf fox-1.6.36.tar.gz
-cd fox-1.6.36
-CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --disable-shared
+bc. tar xzf fox-1.6.50.tar.gz
+cd fox-1.6.50
+CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --disable-shared --with-xft=no --with-opengl=no
 make
 make install
 
 h2. Download, Build and Install FXScintilla
 
-This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. I'm currently using "version 1.71":http://download.savannah.gnu.org/releases-noredirect/fxscintilla/fxscintilla-1.71.tar.gz, because I've had trouble getting later releases to work with FOX 1.6. Download the source code tarball and then build it using the standard mechanism.
+This step is optional, but if you want to be able to use the FXScintilla widget in your FXRuby programs, you'll need to get the FXScintilla library installed. I'm currently using "version 1.78.0":http://download.savannah.gnu.org/releases-noredirect/fxscintilla/fxscintilla-1.78.0.tar.gz, because I've had trouble getting later releases to work with FOX 1.6. Download the source code tarball and then build it using the standard mechanism.
 
-bc. tar xzf fxscintilla-1.71.tar.gz
-cd fxscintilla-1.71
+bc. tar xzf fxscintilla-1.78.0.tar.gz
+cd fxscintilla-1.78.0
 CPPFLAGS="-I/usr/local/include/fox-1.6" LDFLAGS="-L/usr/local/lib" ./configure
 make
 make install
