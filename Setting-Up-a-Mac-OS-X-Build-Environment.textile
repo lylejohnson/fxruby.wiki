@@ -1,1 +1,4 @@
-If you'd like to be able to build FXRuby from source on Mac OS X, you're going to need to set up a build environment. There are two supported options here. One is to use "MacPorts":http://www.macports.org/, which takes care of installing most or all of the dependencies for you. If that's your choice, see the instructions at [[Setting Up a Mac OS X Build Environment with MacPorts]]. If on the other hand, you want to build everything from scratch, see [[Setting Up a Mac OS X Build Environment without MacPorts]].
+If you'd like to be able to build FXRuby on Mac OS X, there are three options: 
+# (supported) "MacPorts":http://www.macports.org/ : Takes care of installing most or all of the dependencies for you. If that's your choice, see the instructions at [[Setting Up a Mac OS X Build Environment with MacPorts]]. 
+# (supported) Build everything from scratch: Follow [[Setting Up a Mac OS X Build Environment without MacPorts]].
+# (unsupported) "Homebrew":https://brew.sh/ : Run: `brew install fox`
