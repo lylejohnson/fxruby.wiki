@@ -1,4 +1,4 @@
 If you'd like to be able to build FXRuby on Mac OS X, there are three options: 
 # (supported) "MacPorts":http://www.macports.org/ : Takes care of installing most or all of the dependencies for you. If that's your choice, see the instructions at [[Setting Up a Mac OS X Build Environment with MacPorts]]. 
 # (supported) Build everything from scratch: Follow [[Setting Up a Mac OS X Build Environment without MacPorts]].
-# (unsupported) "Homebrew":https://brew.sh/ : Run: `brew install fox`
+# (unsupported) "Homebrew":https://brew.sh/ : Run: `brew install fox && brew install xquartz && open -a /Applications/Utilities/XQuartz.app`
